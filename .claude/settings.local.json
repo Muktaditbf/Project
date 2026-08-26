@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npx vite *)",
+      "Bash(docker --version)",
+      "Bash(node -e \"console.log\\(require\\('crypto'\\).randomBytes\\(48\\).toString\\('hex'\\)\\)\")",
+      "Bash(sed 's|^JWT_SECRET=.*|JWT_SECRET=__TRACKED_VAR__|' .env.example)"
+    ]
+  }
+}

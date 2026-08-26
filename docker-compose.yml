@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: cgsa-db
+    environment:
+      POSTGRES_USER: cgsa
+      POSTGRES_PASSWORD: cgsa_dev_password
+      POSTGRES_DB: cgsa
+    ports:
+      - "5432:5432"
+    volumes:
+      - cgsa-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cgsa -d cgsa"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  cgsa-pgdata:
